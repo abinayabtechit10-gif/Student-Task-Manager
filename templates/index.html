@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Task Manager</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Task Manager</h1>
+        <h2>Welcome! 👋</h2>
+
+        <div class="task-form">
+
+            <h3>Add Your Task</h3>
+
+            <form action="/add_task" method="POST">
+
+                <input type="text" name="task_name"
+                placeholder="Enter Task Name" required>
+
+                <textarea name="description"
+                placeholder="Enter Description"></textarea>
+
+                <button type="submit">+ Add Task</button>
+
+            </form>
+
+        </div>
+
+        <div class="task-list">
+
+            <h3>Your Tasks</h3>
+
+            {% for task in tasks %}
+
+            <div class="task-card">
+
+                <h4>{{ task[2] }}</h4>
+
+                <p>{{ task[3] }}</p>
+
+                <span class="status">{{ task[4] }}</span>
+
+                <div class="actions">
+
+                    <a href="/edit_task/{{ task[0] }}">Edit</a>
+
+                    <a href="/delete_task/{{ task[0] }}">Delete</a>
+
+                    <a href="/complete_task/{{ task[0] }}">Mark Completed</a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p>No tasks available. Add your first task!</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
